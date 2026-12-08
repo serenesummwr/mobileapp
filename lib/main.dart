@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
+import 'package:firstapp/details.dart';
 
 void main() {
   runApp(const MyApp());
@@ -35,110 +35,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  var price = TextEditingController();
-  var amount = TextEditingController();
-  var receiveMoney = TextEditingController();
-  double _total = 0;
-  double _change = 0;
-
-  Widget priceTextField() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: TextField(
-        controller: price,
-        decoration: InputDecoration(
-          labelText: 'Price per item',
-          // labelStyle: const TextStyle(fontFamily: 'maa'),
-          border: OutlineInputBorder(),
-        ),
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-      ),
-    );
-  }
-
-  Widget amountTextField() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: TextField(
-        controller: amount,
-        decoration: const InputDecoration(
-          labelText: 'amount of items',
-          border: OutlineInputBorder(),
-        ),
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-      ),
-    );
-  }
-
-  Widget calculateButton() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: ElevatedButton(
-        onPressed: () {
-          if (price.text.isNotEmpty && amount.text.isNotEmpty) {
-            setState(() {
-              _total = double.parse(price.text) * double.parse(amount.text);
-            });
-          }
-        },
-        child: const Text('Calculate Total'),
-      ),
-    );
-  }
-
-  Widget showTotalText() {
-    return Text(
-      'Total : ${_total.toStringAsFixed(2)} Baht',
-      style: Theme.of(context).textTheme.headlineSmall,
-    );
-  }
-
-  Widget receiveMoneyTextField() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: TextField(
-        controller: receiveMoney,
-        decoration: const InputDecoration(
-          labelText: 'Get money',
-          border: OutlineInputBorder(),
-        ),
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-      ),
-    );
-  }
-
-  Widget changeCalculateButton() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: ElevatedButton(
-        onPressed: () {
-          if (receiveMoney.text.isEmpty) return;
-
-          double money = double.parse(receiveMoney.text);
-          if (money < _total) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text("money is not enough")));
-            return;
-          }
-
-          setState(() {
-            _change = money - _total;
-          });
-        },
-        child: const Text('Calculate Change'),
-      ),
-    );
-  }
-
-  Widget showChangeText() {
-    return Text(
-      'Change : ${_change.toStringAsFixed(2)} Baht',
-      style: Theme.of(context).textTheme.headlineSmall,
-    );
-  }
+  List<String> mydata = ['apple', 'banana', 'papaya'];
 
   @override
   Widget build(BuildContext context) {
@@ -147,31 +44,26 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const SizedBox(height: 20),
-            const Text(
-              'Natthapoom\'s Shop',
-              style: TextStyle(
-                fontSize: 40,
-                fontWeight: FontWeight.bold,
-                fontStyle: FontStyle.italic,
-                color: Colors.cyan,
-              ),
+      body: ListView.builder(
+        itemCount: mydata.length,
+        itemBuilder: (BuildContext context, int index) {
+          return Card(
+            child: ListTile(
+              leading: const FlutterLogo(),
+              title: Text(mydata[index]),
+              subtitle: const Text('Tap to see details'),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailsPage(fruit: mydata[index]),
+                  ),
+                );
+              },
             ),
-            const SizedBox(height: 20),
-            Image.asset('assets/logo.png', height: 150),
-            const SizedBox(height: 20),
-            priceTextField(),
-            amountTextField(),
-            calculateButton(),
-            showTotalText(),
-            receiveMoneyTextField(),
-            changeCalculateButton(),
-            showChangeText(),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
