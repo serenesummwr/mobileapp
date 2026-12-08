@@ -50,8 +50,17 @@ class _MyHomePageState extends State<MyHomePage> {
           return Card(
             child: ListTile(
               leading: const FlutterLogo(),
-              title: Text(mydata[index]),
-              subtitle: const Text('Tap to see details'),
+              title: Text(
+                mydata[index],
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              subtitle: const Text(
+                'Tap to see details',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              ),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {
                 Navigator.push(
