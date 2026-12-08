@@ -14,7 +14,6 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Natthapoom\'s Shop',
       theme: ThemeData(
-        fontFamily: 'maa',
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color.fromARGB(255, 69, 241, 47),
         ),
@@ -50,13 +49,7 @@ class _MyHomePageState extends State<MyHomePage> {
           return Card(
             child: ListTile(
               leading: const FlutterLogo(),
-              title: Text(
-                mydata[index],
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              title: Text(mydata[index], style: const TextStyle(fontSize: 22)),
               subtitle: const Text(
                 'Tap to see details',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
