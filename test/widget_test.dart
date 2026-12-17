@@ -1,30 +1,44 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:firstapp/main.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Future<void> tap(WidgetTester tester, String label) async {
+  await tester.tap(find.text(label));
+  await tester.pumpAndSettle();
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Main sends data to each page and Go Back returns home', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
+    for (final entry in {
+      'Second': 'Student: 11111',
+      'Third': 'num: 0\ntext: from main page\nboolean: true',
+      'Forth': 'telephone_number: 444444',
+    }.entries) {
+      await tap(tester, 'Go to ${entry.key} Page');
+      expect(find.text(entry.value), findsOneWidget);
+      await tap(tester, 'Go Back');
+      expect(find.text('Main Page'), findsOneWidget);
+    }
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('Second and Third link both ways and can return directly home', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+    await tap(tester, 'Go to Second Page');
+    await tap(tester, 'Go to Third Page');
+    expect(find.textContaining('from second page'), findsOneWidget);
+    await tap(tester, 'Go Back');
+    expect(find.text('Student: 11111'), findsOneWidget);
+    await tap(tester, 'Go to Third Page');
+    await tap(tester, 'Go to Main Page');
+    expect(find.text('Main Page'), findsOneWidget);
+    await tap(tester, 'Go to Third Page');
+    await tap(tester, 'Go to Second Page');
+    expect(find.text('Student: 11111'), findsOneWidget);
+    await tap(tester, 'Go to Main Page');
+    expect(find.text('Main Page'), findsOneWidget);
   });
 }
