@@ -36,58 +36,61 @@ class MainPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const Text('Main Page', textAlign: TextAlign.center),
-          TextButton(
-            onPressed: () {
-              Navigator.push<void>(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) {
-                    return const SecondPage(studentId: 11111);
-                  },
-                ),
-              ).then((_) {
-                debugPrint('Back from Page 2 to Main Page');
-              });
-            },
-            child: const Text('Go to Second Page'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.push<void>(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) {
-                    return const ThirdPage(
-                      num: 0,
-                      text: 'from main page',
-                      boolean: true,
-                    );
-                  },
-                ),
-              ).then((_) {
-                debugPrint('Back from Page 3 to Main Page');
-              });
-            },
-            child: const Text('Go to Third Page'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.push<void>(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) {
-                    return const ForthPage(telephoneNumber: 444444);
-                  },
-                ),
-              ).then((_) {
-                debugPrint('Back from Page 4 to Main Page');
-              });
-            },
-            child: const Text('Go to Forth Page'),
-          ),
+          btnToSecondPage(context),
+          btnToThirdPage(context),
+          btnToForthPage(context),
           const TextButton(onPressed: null, child: Text('Go Back')),
         ],
       ),
+    );
+  }
+
+  Widget btnToSecondPage(BuildContext context) {
+    return TextButton(
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const SecondPage(studentId: 672115011),
+          ),
+        ).then((_) {
+          debugPrint('Back from Page 2 to Main Page');
+        });
+      },
+      child: const Text('Go to Second Page'),
+    );
+  }
+
+  Widget btnToThirdPage(BuildContext context) {
+    return TextButton(
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                const ThirdPage(num: 0, text: 'from main page', boolean: true),
+          ),
+        ).then((_) {
+          debugPrint('Back from Page 3 to Main Page');
+        });
+      },
+      child: const Text('Go to Third Page'),
+    );
+  }
+
+  Widget btnToForthPage(BuildContext context) {
+    return TextButton(
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const ForthPage(telephoneNumber: 0621144256),
+          ),
+        ).then((_) {
+          debugPrint('Back from Page 4 to Main Page');
+        });
+      },
+      child: const Text('Go to Forth Page'),
     );
   }
 }

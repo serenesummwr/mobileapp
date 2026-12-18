@@ -15,12 +15,16 @@ class ForthPage extends StatelessWidget {
             'telephone_number: $telephoneNumber',
             textAlign: TextAlign.center,
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Go Back'),
-          ),
+          btnBack(context),
         ],
       ),
+    );
+  }
+
+  Widget btnBack(BuildContext context) {
+    return TextButton(
+      onPressed: () => Navigator.pop(context),
+      child: const Text('Go Back'),
     );
   }
 }

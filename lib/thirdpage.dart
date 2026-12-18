@@ -33,28 +33,39 @@ class _ThirdPageState extends State<ThirdPage> {
             ),
           ),
           const SizedBox(height: 24),
-          TextButton(
-            onPressed: () =>
-                Navigator.popUntil(context, (route) => route.isFirst),
-            child: const Text('Go to Main Page'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.push<void>(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) => const SecondPage(studentId: 11111),
-                ),
-              );
-            },
-            child: const Text('Go to Second Page'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Go Back'),
-          ),
+          btnToMainPage(context),
+          btnToSecondPage(context),
+          btnBack(context),
         ],
       ),
+    );
+  }
+
+  Widget btnToMainPage(BuildContext context) {
+    return TextButton(
+      onPressed: () => Navigator.popUntil(context, (route) => route.isFirst),
+      child: const Text('Go to Main Page'),
+    );
+  }
+
+  Widget btnToSecondPage(BuildContext context) {
+    return TextButton(
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const SecondPage(studentId: 672115011),
+          ),
+        );
+      },
+      child: const Text('Go to Second Page'),
+    );
+  }
+
+  Widget btnBack(BuildContext context) {
+    return TextButton(
+      onPressed: () => Navigator.pop(context),
+      child: const Text('Go Back'),
     );
   }
 }
