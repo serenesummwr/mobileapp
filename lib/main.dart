@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'secondpage.dart';
-import 'thirdpage.dart';
-import 'forthpage.dart';
+import 'package:firstapp/nav_button.dart';
+import 'package:firstapp/secondpage.dart';
+import 'package:firstapp/thirdpage.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,83 +14,56 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Page Connection',
+      title: 'Routing Demo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFD4C1FF)),
       ),
       debugShowCheckedModeBanner: false,
-      home: const MainPage(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const MyHomePage(title: 'Routing Demo Home Page'),
+        '/page2': (context) => const SecondPage(),
+        '/page3': (context) => const ThirdPage(),
+      },
     );
   }
 }
 
-class MainPage extends StatelessWidget {
-  const MainPage({super.key});
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key, required this.title});
 
+  final String title;
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Page Connection')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text('Main Page', textAlign: TextAlign.center),
-          btnToSecondPage(context),
-          btnToThirdPage(context),
-          btnToForthPage(context),
-          const TextButton(onPressed: null, child: Text('Go Back')),
-        ],
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text(widget.title),
       ),
-    );
-  }
-
-  Widget btnToSecondPage(BuildContext context) {
-    return TextButton(
-      onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const SecondPage(studentId: 672115011),
-          ),
-        ).then((_) {
-          debugPrint('Back from Page 2 to Main Page');
-        });
-      },
-      child: const Text('Go to Second Page'),
-    );
-  }
-
-  Widget btnToThirdPage(BuildContext context) {
-    return TextButton(
-      onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) =>
-                const ThirdPage(num: 0, text: 'from main page', boolean: true),
-          ),
-        ).then((_) {
-          debugPrint('Back from Page 3 to Main Page');
-        });
-      },
-      child: const Text('Go to Third Page'),
-    );
-  }
-
-  Widget btnToForthPage(BuildContext context) {
-    return TextButton(
-      onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const ForthPage(telephoneNumber: 0621144256),
-          ),
-        ).then((_) {
-          debugPrint('Back from Page 4 to Main Page');
-        });
-      },
-      child: const Text('Go to Forth Page'),
+      body: const Center(
+        child: Column(
+          children: [
+            Text('This is main Page'),
+            NavButton(label: 'Go to Main Page', routeName: '/'),
+            NavButton(
+              label: 'Go to Second Page',
+              routeName: '/page2',
+              arguments: 'Hello World',
+            ),
+            NavButton(
+              label: 'Go to Third Page',
+              routeName: '/page3',
+              arguments: {'name': 'Pattama', 'age': 24},
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

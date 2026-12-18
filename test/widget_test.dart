@@ -7,38 +7,42 @@ Future<void> tap(WidgetTester tester, String label) async {
 }
 
 void main() {
-  testWidgets('Main sends data to each page and Go Back returns home', (
+  testWidgets('Main page sends a String to page 2 and a Map to page 3', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
-    for (final entry in {
-      'Second': 'Student: 11111',
-      'Third': 'num: 0\ntext: from main page\nboolean: true',
-      'Forth': 'telephone_number: 444444',
-    }.entries) {
-      await tap(tester, 'Go to ${entry.key} Page');
-      expect(find.text(entry.value), findsOneWidget);
-      await tap(tester, 'Go Back');
-      expect(find.text('Main Page'), findsOneWidget);
-    }
+    expect(find.text('This is main Page'), findsOneWidget);
+
+    await tap(tester, 'Go to Second Page');
+    expect(find.text('The submitted data Hello World'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tap(tester, 'Go to Third Page');
+    expect(
+      find.text('Happy Birthday Pattama, you are 24 years old'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('Second and Third link both ways and can return directly home', (
+  testWidgets('Pages 2 and 3 link to each other and to main without data', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
+
     await tap(tester, 'Go to Second Page');
     await tap(tester, 'Go to Third Page');
-    expect(find.textContaining('from second page'), findsOneWidget);
-    await tap(tester, 'Go Back');
-    expect(find.text('Student: 11111'), findsOneWidget);
-    await tap(tester, 'Go to Third Page');
-    await tap(tester, 'Go to Main Page');
-    expect(find.text('Main Page'), findsOneWidget);
-    await tap(tester, 'Go to Third Page');
+    expect(find.text('This is third Page'), findsOneWidget);
+    expect(
+      find.text('Happy Birthday ไม่ทราบชื่อ, you are 0 years old'),
+      findsOneWidget,
+    );
+
     await tap(tester, 'Go to Second Page');
-    expect(find.text('Student: 11111'), findsOneWidget);
+    expect(find.text('The submitted data No data'), findsOneWidget);
+
     await tap(tester, 'Go to Main Page');
-    expect(find.text('Main Page'), findsOneWidget);
+    expect(find.text('This is main Page'), findsOneWidget);
   });
 }

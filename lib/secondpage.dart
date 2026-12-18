@@ -1,64 +1,32 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'thirdpage.dart';
+import 'package:firstapp/nav_button.dart';
 
-class SecondPage extends StatefulWidget {
-  const SecondPage({super.key, required this.studentId});
-  final int studentId;
+class SecondPage extends StatelessWidget {
+  const SecondPage({super.key});
 
-  @override
-  State<SecondPage> createState() => _SecondPageState();
-}
-
-class _SecondPageState extends State<SecondPage> {
   @override
   Widget build(BuildContext context) {
+    // 1 argument: a primitive String
+    final message =
+        ModalRoute.of(context)?.settings.arguments as String? ?? 'No data';
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Second Page')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text('Second Page', textAlign: TextAlign.center),
-          const SizedBox(height: 24),
-          Text('Student: ${widget.studentId}', textAlign: TextAlign.center),
-          const SizedBox(height: 24),
-          btnToMainPage(context),
-          btnToThirdPage(context),
-          btnBack(context),
-        ],
+      appBar: AppBar(
+        title: const Text('Second Page'),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
-    );
-  }
-
-  Widget btnToMainPage(BuildContext context) {
-    return TextButton(
-      onPressed: () => Navigator.popUntil(context, (route) => route.isFirst),
-      child: const Text('Go to Main Page'),
-    );
-  }
-
-  Widget btnToThirdPage(BuildContext context) {
-    return TextButton(
-      onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const ThirdPage(
-              num: 0,
-              text: 'from second page',
-              boolean: true,
-            ),
-          ),
-        );
-      },
-      child: const Text('Go to Third Page'),
-    );
-  }
-
-  Widget btnBack(BuildContext context) {
-    return TextButton(
-      onPressed: () => Navigator.pop(context),
-      child: const Text('Go Back'),
+      body: Center(
+        child: Column(
+          children: [
+            const Text('This is Second Page'),
+            Text('The submitted data $message'),
+            const NavButton(label: 'Go to Main Page', routeName: '/'),
+            const NavButton(label: 'Go to Second Page', routeName: '/page2'),
+            const NavButton(label: 'Go to Third Page', routeName: '/page3'),
+          ],
+        ),
+      ),
     );
   }
 }
