@@ -59,7 +59,7 @@ class _MyHomePageState extends State<MyHomePage> {
             NavButton(
               label: 'Go to Third Page',
               routeName: '/page3',
-              arguments: {'name': 'Pattama', 'age': 24},
+              arguments: {'name': 'Natthapoom', 'age': 21},
             ),
           ],
         ),
